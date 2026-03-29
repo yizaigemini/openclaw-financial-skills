@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw 十大金融財經理財技能推薦報告</title>
+  <style>
+    :root {
+      --navy: #0a2342;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --blue: #1a4880;
+      --blue-mid: #2563a8;
+      --sky: #e8f1fb;
+      --white: #ffffff;
+      --gray-light: #f4f6fa;
+      --gray: #6b7280;
+      --text: #1a2340;
+      --border: #d1dce8;
+      --shadow: 0 2px 16px rgba(10,35,66,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans TC', Arial, sans-serif;
+      background: var(--gray-light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 70%, var(--blue-mid) 100%);
+      color: var(--white);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 36px;
+      position: relative;
+      z-index: 1;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.22);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    header h1 span { color: var(--gold-light); }
+    .header-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .header-meta .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.70);
+    }
+    .meta-icon { font-size: 1rem; }
+
+    /* ── Nav chips ── */
+    .nav-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(10,35,66,0.07);
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-chip {
+      display: inline-block;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-chip:hover { color: var(--blue-mid); border-bottom-color: var(--gold); }
+
+    /* ── Main ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* ── Summary Banner ── */
+    .summary-banner {
+      background: linear-gradient(90deg, var(--sky) 0%, var(--white) 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+    }
+    .summary-banner h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-banner p { font-size: 0.95rem; color: #374151; }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-mid);
+      display: block;
+    }
+    .stat-num sup { font-size: 1rem; font-weight: 600; }
+    .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .num {
+      background: var(--navy);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 0.85rem;
+    }
+
+    /* ── Skill Cards ── */
+    .skills-list { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(10,35,66,0.13);
+    }
+    .skill-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px 0;
+    }
+    .skill-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .skill-rank {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .skill-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .skill-en { font-size: 0.82rem; color: var(--gray); }
+
+    .skill-body { padding: 16px 24px 20px; }
+    .skill-desc { font-size: 0.92rem; color: #374151; margin-bottom: 14px; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+    .tag-use { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .tag-who { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+    .tag-type { background: #fefce8; border-color: #fde047; color: #854d0e; }
+
+    .skill-cmd {
+      background: var(--navy);
+      color: #a5f3fc;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .cmd-icon { color: var(--gold); flex-shrink: 0; }
+
+    .why-box {
+      background: var(--sky);
+      border-left: 3px solid var(--blue-mid);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #1e3a5f;
+    }
+    .why-label { font-weight: 700; color: var(--blue-mid); margin-right: 6px; }
+
+    /* color themes */
+    .c1 .skill-icon-wrap { background: #e0f2fe; }
+    .c2 .skill-icon-wrap { background: #f0fdf4; }
+    .c3 .skill-icon-wrap { background: #fef9c3; }
+    .c4 .skill-icon-wrap { background: #fce7f3; }
+    .c5 .skill-icon-wrap { background: #ede9fe; }
+    .c6 .skill-icon-wrap { background: #ffedd5; }
+    .c7 .skill-icon-wrap { background: #ecfdf5; }
+    .c8 .skill-icon-wrap { background: #f0f9ff; }
+    .c9 .skill-icon-wrap { background: #fff1f2; }
+    .c10 .skill-icon-wrap { background: #f8fafc; border: 2px solid var(--gold); }
+
+    /* ── Insight Cards ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .insight-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .insight-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .insight-card p { font-size: 0.88rem; color: #374151; }
+
+    /* ── Sources ── */
+    .sources-section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+    .sources-section h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .source-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .source-list li {
+      font-size: 0.83rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .source-list li::before {
+      content: '🔗';
+      flex-shrink: 0;
+    }
+    .source-list a { color: var(--blue-mid); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--gold-light); }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 32px 16px 24px; }
+      .skill-header { flex-direction: column; gap: 10px; }
+      .stat-num { font-size: 1.6rem; }
+      main { padding: 20px 12px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-badge">🦞 龍蝦堡2號 理財專員 · 研究報告</div>
+    <h1>OpenClaw <span>十大金融財經</span><br>理財技能推薦</h1>
+    <p class="header-sub">綜合 ClawHub 社群、AI 理財研究與多家平台評測，精選 2025–2026 年最值得安裝的金融 Agent Skills。</p>
+    <div class="header-meta">
+      <div class="meta-item"><span class="meta-icon">📅</span> 2025–2026 最新版</div>
+      <div class="meta-item"><span class="meta-icon">🔍</span> 多源交叉驗證</div>
+      <div class="meta-item"><span class="meta-icon">📱</span> 行動裝置友善</div>
+      <div class="meta-item"><span class="meta-icon">🏦</span> 銀行專業等級</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <a class="nav-chip" href="#summary">摘要</a>
+    <a class="nav-chip" href="#top10">十大技能</a>
+    <a class="nav-chip" href="#insights">市場洞察</a>
+    <a class="nav-chip" href="#sources">參考來源</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Summary -->
+  <section id="summary">
+    <div class="summary-banner">
+      <h2>📋 執行摘要</h2>
+      <p>AI Agent 技能（Skills）正在重塑金融財經工作流程。OpenClaw（ClawHub）平台上 13,000+ 技能中，金融類別最受理財從業人員、量化分析師與個人投資者歡迎。本報告依照「數據採集 → 多源查證 → 智能摘要 → 自動報告 → 異動提醒 → 自我進化」完整閉環，精選 10 大必裝技能，助您打造專業理財 AI 助理。</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num">13,000<sup>+</sup></span>
+        <div class="stat-label">ClawHub 技能總數</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">10</span>
+        <div class="stat-label">金融精選必裝</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">20<sup>%</sup></span>
+        <div class="stat-label">AI理財採用年增率</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">18<sup>%</sup></span>
+        <div class="stat-label">風險調整後報酬提升</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top 10 -->
+  <section id="top10">
+    <div class="section-title">
+      <span class="num">TOP 10</span>
+      金融財經理財技能詳細解析
+    </div>
+    <div class="skills-list">
+
+      <!-- 1 -->
+      <div class="skill-card c1">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">📊</div>
+          <div>
+            <div class="skill-rank"># 01 · 量化數據</div>
+            <div class="skill-name">AkShare 股票行情技能</div>
+            <div class="skill-en">AkShare Stock Data Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">接入中國 A 股最完整的開源金融數據庫，可即時取得股價、歷史K線、財務報表、板塊資金流向、ETF 淨值等百餘種數據接口，是量化策略開發的基礎設施。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">📈 即時行情</span>
+            <span class="tag tag-use">📋 財務報表</span>
+            <span class="tag tag-use">🔄 歷史回測</span>
+            <span class="tag tag-who">量化分析師</span>
+            <span class="tag tag-who">證券從業者</span>
+            <span class="tag tag-type">數據採集</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install akshare-stock</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>免費、開源、涵蓋面廣，是 A 股量化分析的事實標準，任何需要歷史數據的策略都離不開它。</div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="skill-card c2">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🏗️</div>
+          <div>
+            <div class="skill-rank"># 02 · 專業數據</div>
+            <div class="skill-name">Tushare Finance 金融數據</div>
+            <div class="skill-en">Tushare Finance Professional Data</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">接入 Tushare Pro 專業金融數據平台，涵蓋 A 股、基金、期貨、港股及宏觀經濟數據，支援多市場策略回測與學術研究，資料品質與穩定性業界頂尖。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">🌏 多市場</span>
+            <span class="tag tag-use">📉 期貨衍生品</span>
+            <span class="tag tag-use">🏛️ 宏觀經濟</span>
+            <span class="tag tag-who">基金經理</span>
+            <span class="tag tag-who">投資研究員</span>
+            <span class="tag tag-type">機構級數據</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install tushare-finance</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>官方認證數據源、穩定可靠，適合需要高品質數據進行策略驗證與合規報告的專業場景。</div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="skill-card c3">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🔔</div>
+          <div>
+            <div class="skill-rank"># 03 · 智能監控</div>
+            <div class="skill-name">股票智能監控</div>
+            <div class="skill-en">Stock Monitor Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">即時監控多支股票，支援價格突破預警、均線交叉信號、成交量異動偵測等多條件觸發提醒，可串接 Telegram / 郵件通知，協助把握最佳進出場時機。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">🚨 價格預警</span>
+            <span class="tag tag-use">📐 技術信號</span>
+            <span class="tag tag-use">📲 即時通知</span>
+            <span class="tag tag-who">主動交易者</span>
+            <span class="tag tag-who">風控人員</span>
+            <span class="tag tag-type">監控提醒</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install stock-monitor-skill</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>市場瞬息萬變，自動化監控讓您不錯過關鍵訊號，比人工盯盤節省 90% 以上的時間成本。</div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="skill-card c4">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🔎</div>
+          <div>
+            <div class="skill-rank"># 04 · 多源搜尋</div>
+            <div class="skill-name">多搜索引擎整合</div>
+            <div class="skill-en">Multi-Search Engine Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">一鍵聚合 17 大主流搜尋引擎查詢結果，覆蓋財經媒體、法規政策、企業公告、輿情監控等，多源交叉驗證資訊，大幅降低單一數據源的偏差風險。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">🌐 全網覆蓋</span>
+            <span class="tag tag-use">📰 財經輿情</span>
+            <span class="tag tag-use">⚖️ 政策法規</span>
+            <span class="tag tag-who">研究分析師</span>
+            <span class="tag tag-who">合規部門</span>
+            <span class="tag tag-type">資訊查證</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install multi-search-engine</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>金融決策需要全面資訊，多引擎整合可有效避免「信息繭房」，讓盡職調查更完整。</div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="skill-card c5">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🤖</div>
+          <div>
+            <div class="skill-rank"># 05 · AI 搜尋</div>
+            <div class="skill-name">Tavily AI 智能搜尋</div>
+            <div class="skill-en">Tavily AI Search</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">專為 AI Agent 設計的智能搜尋引擎，直接返回結構化摘要答案，支援深度查詢年報、招股書、研究報告等長文件，讓 Agent 快速獲取高品質金融知識。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">📑 文件分析</span>
+            <span class="tag tag-use">🧠 結構化答案</span>
+            <span class="tag tag-use">⚡ 即時查詢</span>
+            <span class="tag tag-who">AI 開發者</span>
+            <span class="tag tag-who">投資研究員</span>
+            <span class="tag tag-type">AI 增強搜尋</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install tavily</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>Tavily 是業界最受 AI 應用採用的搜尋 API，讓金融 Agent 的知識查詢效率提升數倍。</div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="skill-card c6">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">📝</div>
+          <div>
+            <div class="skill-rank"># 06 · 智能摘要</div>
+            <div class="skill-name">智能內容摘要技能</div>
+            <div class="skill-en">Summarize Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">對年報、法說會記錄、研究報告、市場公告等長文一鍵提煉要點，支援批次處理，並可輸出為結構化摘要卡片，大幅提高閱讀與決策效率。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">📄 年報摘要</span>
+            <span class="tag tag-use">🎙️ 法說會整理</span>
+            <span class="tag tag-use">⏱️ 批次處理</span>
+            <span class="tag tag-who">投資人</span>
+            <span class="tag tag-who">分析師助理</span>
+            <span class="tag tag-type">效率工具</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install summarize</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>金融文件量龐大，智能摘要可將數百頁年報壓縮為 2 分鐘可讀重點，讓決策更快更準。</div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="skill-card c7">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">📊</div>
+          <div>
+            <div class="skill-rank"># 07 · 自動化辦公</div>
+            <div class="skill-name">Office 文件自動化套件</div>
+            <div class="skill-en">Office Document Specialist Suite</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">自動創建、編輯與分析 Excel 財務模型、Word 投資備忘錄、PowerPoint 路演簡報，支援公式計算、圖表生成、批次報表輸出，將投研產出效率提升至全新境界。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">📊 Excel 財模</span>
+            <span class="tag tag-use">📋 投資報告</span>
+            <span class="tag tag-use">🎨 路演簡報</span>
+            <span class="tag tag-who">投資銀行家</span>
+            <span class="tag tag-who">基金分析師</span>
+            <span class="tag tag-type">文件自動化</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install office-document-specialist-suite</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>金融業每天產出大量文件，自動化套件可節省 60% 以上的製表時間，大幅減少人工錯誤。</div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="skill-card c8">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🔄</div>
+          <div>
+            <div class="skill-rank"># 08 · 自我進化</div>
+            <div class="skill-name">自我進化復盤代理</div>
+            <div class="skill-en">Self-Improving Agent</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">自動記錄每次投資決策的執行過程、反思錯誤並持續學習，長期累積個人理財偏好與投資邏輯，形成越用越精準的個人化金融 AI 助理。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">🧠 自動反思</span>
+            <span class="tag tag-use">📈 持續優化</span>
+            <span class="tag tag-use">🎯 個人化</span>
+            <span class="tag tag-who">長期投資者</span>
+            <span class="tag tag-who">理財規劃師</span>
+            <span class="tag tag-type">AI 學習</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install self-improving</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>投資是長期事業，能從過去決策中學習的 AI 助理，才是真正可持續進步的理財夥伴。</div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="skill-card c9">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">📰</div>
+          <div>
+            <div class="skill-rank"># 09 · 資訊聚合</div>
+            <div class="skill-name">財經新聞聚合器</div>
+            <div class="skill-en">News Aggregator Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">聚合多個財經新聞源，即時追蹤企業公告、市場動態、央行政策、法規變動，搭配智能摘要技能可自動輸出每日財經快報，確保永不錯過重要市場事件。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">📡 即時新聞</span>
+            <span class="tag tag-use">🏦 央行政策</span>
+            <span class="tag tag-use">📢 企業公告</span>
+            <span class="tag tag-who">基金操盤手</span>
+            <span class="tag tag-who">個人投資者</span>
+            <span class="tag tag-type">資訊聚合</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install news-aggregator</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>市場反應新聞，即時掌握財經資訊流就是掌握先機，搭配自動摘要可打造個人化早報系統。</div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="skill-card c10">
+        <div class="skill-header">
+          <div class="skill-icon-wrap">🌐</div>
+          <div>
+            <div class="skill-rank"># 10 · 瀏覽器自動化</div>
+            <div class="skill-name">Agent 瀏覽器控制</div>
+            <div class="skill-en">Agent Browser Skill</div>
+          </div>
+        </div>
+        <div class="skill-body">
+          <p class="skill-desc">讓 AI Agent 自動操作瀏覽器，可存取無公開 API 的第三方金融工具、券商後台、交易所數據頁面，解決「數據孤島」問題，實現全面的金融數據整合。</p>
+          <div class="tag-row">
+            <span class="tag tag-use">🖥️ 網頁操作</span>
+            <span class="tag tag-use">🔓 突破API限制</span>
+            <span class="tag tag-use">🔗 系統整合</span>
+            <span class="tag tag-who">量化工程師</span>
+            <span class="tag tag-who">財富管理師</span>
+            <span class="tag tag-type">自動化操作</span>
+          </div>
+          <div class="skill-cmd"><span class="cmd-icon">$</span> clawhub install agent-browser</div>
+          <div class="why-box"><span class="why-label">💡 為何必裝：</span>金融生態系統中有大量數據鎖在特定網頁，瀏覽器自動化是打通數據壁壘的終極武器。</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section id="insights">
+    <div class="section-title">
+      <span class="num">洞察</span>
+      市場趨勢與最佳實踐
+    </div>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h3>🚀 採用率急速成長</h3>
+        <p>AI Agent 在金融機構的採用率 2023→2024 年增長逾 20%，預計 2025 年超過半數頂尖機構將在核心業務中部署 Agentic AI。</p>
+      </div>
+      <div class="insight-card">
+        <h3>📈 績效顯著提升</h3>
+        <p>導入 AI 投資策略的組合，風險調整後報酬平均提升 12–18%，並可同時減少人為偏誤與決策延遲。</p>
+      </div>
+      <div class="insight-card">
+        <h3>🔄 閉環工作流程</h3>
+        <p>最佳實踐建議將上述技能組合成：數據採集 → 多源查證 → 智能摘要 → 自動報告 → 異動提醒 → 自我進化，形成完整閉環。</p>
+      </div>
+      <div class="insight-card">
+        <h3>🛡️ 安全合規第一</h3>
+        <p>金融數據對時效與安全性要求極高，生產環境建議優先對接官方 API，防止敏感資訊外洩，並定期安全自查。</p>
+      </div>
+      <div class="insight-card">
+        <h3>🎯 依需求選配</h3>
+        <p>個人投資者建議從「監控 + 摘要 + 新聞聚合」開始；機構或量化分析師可加入「AkShare + Tushare + 瀏覽器自動化」強化數據層。</p>
+      </div>
+      <div class="insight-card">
+        <h3>⚠️ 避免過度依賴</h3>
+        <p>AI 建議應結合自身財務目標與風險承受度審慎評估，壓力測試與情境分析同樣重要，不宜全然盲目跟隨 AI 指令。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources">
+    <div class="sources-section">
+      <h2>📚 參考來源</h2>
+      <ul class="source-list">
+        <li><a href="https://www.cocoloop.cn/t/topic/400" target="_blank" rel="noopener">金融行業必備的十大 OpenClaw 技能 - CocoLoop AI 社區</a></li>
+        <li><a href="https://help.apiyi.com/zh-hant/openclaw-skill-recommendations-2026-zh-hant.html" target="_blank" rel="noopener">精選 10 個 OpenClaw Skill 推薦：2026 年最實用的 AI Agent 技能清單 - APIyi</a></li>
+        <li><a href="https://developer.aliyun.com/article/1717281" target="_blank" rel="noopener">保姆級教程：OpenClaw 必裝 10 大核心 Skills 分享 - 阿里雲開發者</a></li>
+        <li><a href="https://felo.ai/zh-Hant/blog/best-openclaw-skills-guide/" target="_blank" rel="noopener">OpenClaw 技能推薦：從 13000+ 技能中精選 10 個必裝 Skill - Felo Search Blog</a></li>
+        <li><a href="https://ofox.ai/zh/blog/openclaw-skills-clawhub-complete-guide-2026/" target="_blank" rel="noopener">OpenClaw Skills ClawHub 完全指南（2026）- OFox</a></li>
+        <li><a href="https://rtslabs.com/ai-in-portfolio-management/" target="_blank" rel="noopener">AI in Portfolio Management: A Comprehensive Guide (2025) - RTS Labs</a></li>
+        <li><a href="https://magnifi.com/learn/top-10-ai-tools-for-portfolio-analysis" target="_blank" rel="noopener">Top 10 AI Tools for Holistic Portfolio Analysis - Magnifi</a></li>
+        <li><a href="https://www.mongodb.com/company/blog/innovation/reimagining-investment-portfolio-management-with-agentic-ai" target="_blank" rel="noopener">Reimagining Investment Portfolio Management with Agentic AI - MongoDB</a></li>
+        <li><a href="https://rpc.cfainstitute.org/research/the-automation-ahead-content-series/agentic-ai-for-finance" target="_blank" rel="noopener">Agentic AI for Finance - CFA Institute</a></li>
+        <li><a href="https://digiqt.com/blog/ai-agents-in-finance/" target="_blank" rel="noopener">AI Agents in Finance: The 2025 Playbook for Leaders - DigiQT</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>由 <strong>🦞 龍蝦堡2號 理財專員</strong> 研究製作 · 2026 年 3 月</p>
+  <p style="margin-top:6px;">本報告僅供參考，不構成任何投資建議。投資決策請依個人財務狀況審慎評估。</p>
+</footer>
+
+</body>
+</html>
